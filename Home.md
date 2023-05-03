@@ -1,4 +1,4 @@
-Args parse
+**# Args parse**
 
 Step 1: Import the argparse module
 ```
@@ -49,4 +49,51 @@ This would output:
 ```
 Hello, John! You are 25 years old.
 ```
+
+# **Args & Kwargs**
+
+Sure, here are some examples of using `*args` and `**kwargs` in Python:
+
+Example 1: Using *args to accept an arbitrary number of positional arguments
+
+```python
+def multiply(*args):
+    result = 1
+    for arg in args:
+        result *= arg
+    return result
+
+print(multiply(2, 3, 4)) # Output: 24
+print(multiply(5, 10, 20, 30)) # Output: 30000
+```
+
+In this example, the `multiply()` function accepts an arbitrary number of positional arguments using the `*args` syntax. The function multiplies all the arguments together and returns the result.
+
+Example 2: Using **kwargs to accept an arbitrary number of keyword arguments
+
+```python
+def print_person_details(**kwargs):
+    for key, value in kwargs.items():
+        print(f"{key}: {value}")
+
+print_person_details(name='John', age=25, city='New York')
+```
+
+In this example, the `print_person_details()` function accepts an arbitrary number of keyword arguments using the `**kwargs` syntax. The function prints out each key-value pair in the `kwargs` dictionary.
+
+Example 3: Using both *args and **kwargs in a function
+
+```python
+def my_function(*args, **kwargs):
+    print(f"args: {args}")
+    print(f"kwargs: {kwargs}")
+
+my_function(1, 2, 3, name='John', age=25)
+```
+
+In this example, the `my_function()` function accepts both arbitrary positional and keyword arguments. The `*args` syntax captures all the positional arguments and the `**kwargs` syntax captures all the keyword arguments. The function then prints out both sets of arguments.
+
+
+
+
 
