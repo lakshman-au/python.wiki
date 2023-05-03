@@ -93,6 +93,55 @@ my_function(1, 2, 3, name='John', age=25)
 
 In this example, the `my_function()` function accepts both arbitrary positional and keyword arguments. The `*args` syntax captures all the positional arguments and the `**kwargs` syntax captures all the keyword arguments. The function then prints out both sets of arguments.
 
+### **Sub_parsers**
+
+
+
+In `argparse`, a subparser is created using the `add_subparsers()` method, which returns a subparser object. Each subcommand is then added to the subparser object using the `add_parser()` method. 
+
+Here's an example of how you can create a subparser object with two subcommands:
+
+```python
+import argparse
+
+parser = argparse.ArgumentParser()
+subparsers = parser.add_subparsers()
+
+foo_parser = subparsers.add_parser('foo', help='foo subcommand help')
+foo_parser.add_argument('arg1', help='foo subcommand positional argument')
+foo_parser.add_argument('--foo-arg', help='foo subcommand optional argument')
+
+bar_parser = subparsers.add_parser('bar', help='bar subcommand help')
+bar_parser.add_argument('arg1', help='bar subcommand positional argument')
+bar_parser.add_argument('--bar-arg', help='bar subcommand optional argument')
+
+args = parser.parse_args()
+```
+
+In this example, we create a main parser object `parser` and a subparser object `subparsers`. We then add two subcommands (`foo` and `bar`) to the subparser object using `add_parser()`. For each subcommand, we define any positional or optional arguments using the appropriate `add_argument()` method.
+
+Once the subparsers have been defined, we parse the arguments using `parser.parse_args()` and store the result in the `args` variable.
+
+To use `*args` and `**kwargs` with the subcommands, we can define functions that accept them as arguments. For example:
+
+```python
+def foo_function(*args, **kwargs):
+    print(f"foo_function called with args={args} and kwargs={kwargs}")
+
+def bar_function(*args, **kwargs):
+    print(f"bar_function called with args={args} and kwargs={kwargs}")
+```
+
+These functions can then be called depending on which subcommand was used. We can do this by checking the `args` variable to see which subcommand was selected and passing the appropriate arguments to the function. For example:
+
+```python
+if args.subcommand == 'foo':
+    foo_function(args.arg1, **vars(args)['foo_arg'])
+elif args.subcommand == 'bar':
+    bar_function(args.arg1, **vars(args)['bar_arg'])
+```
+
+In this example, we use the `args.subcommand` attribute to determine which subcommand was selected. We then pass the positional argument (`args.arg1`) and any optional arguments (`vars(args)['foo_arg']` or `vars(args)['bar_arg']`) to the appropriate function using `*args` and `**kwargs`.
 
 
 
